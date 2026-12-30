@@ -30,7 +30,7 @@ fetch() {   # <link> <file> <sha256>: goes on from where it stopped, also after 
 
 claude_at() {
   local c
-  for c in "$HOME/.local/bin/claude" /opt/homebrew/bin/claude /usr/local/bin/claude "$(/bin/zsh -lic 'whence -p claude' 2>/dev/null </dev/null | tail -1)"; do
+  for c in "$HOME/.local/bin/claude" /opt/homebrew/bin/claude /usr/local/bin/claude "$HOME/.npm-global/bin/claude" "$(/bin/zsh -lic 'whence -p claude' 2>/dev/null </dev/null | tail -1)"; do
     if [ -x "$c" ]; then echo "$c"; return 0; fi
   done
   return 1
